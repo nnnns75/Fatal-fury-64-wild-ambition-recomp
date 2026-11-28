@@ -1,0 +1,33 @@
+# N64Recomp configuration for Fatal Fury: Wild Ambition (fatfurwa). Derived from recomp/buriki.toml (MIT).
+# Memory map from the cart header and the ROM's startup code (docs/BOOT_PLAN_fatfurwa.md).
+# Sections: tools/fatfurwa/sections_fatfurwa.py
+[input]
+symbols_file_path = "fatfurwa.syms.toml"
+rom_file_path = "../work/recomp_rom.bin"
+output_func_path = "generated"
+functions_per_output_file = 100
+recomp_include = "#include \"recomp.h\"\n#include \"kernel.h\""
+trace_mode = true
+# The BIOS sets Status.FR (Status = 0x34000000), so the FPU has 32 independent 64-bit registers.
+uses_mips3_float_mode = true
+
+[patches]
+# Kernel functions found by extract_fatfurwa.py (COP0 / cache instructions N64Recomp cannot translate),
+# rewritten by hand in recomp/runtime/kernel_fatfurwa.cpp.
+ignored = [
+    "func_800080B0",   # exception handler (mfc0 Cause/EPC, eret)
+    "func_800083A0",   # cache mode (Config)
+    "func_800083D4",   # cache flush + mode
+    "func_80008450",   # cache op
+    "func_80008494",   # cache op
+    "func_800084BC",   # cache mode + flush
+    "func_800085A0",   # fatal exception screen (mfc0 Cause/Status/EPC)
+    "func_80009BF0",   # TLB entry write
+    "func_80009CC0",   # random number (reads Count)
+    "func_9FC08100",   # BIOS: write a TLB entry
+    "func_9FC09300",   # BIOS: cache mode + 4 TLB entries + framebuffer control bytes
+    "func_9FC09A3C",   # BIOS: link-board access
+    "func_9FC09B04",   # BIOS: set cache mode
+    "func_9FC09B24",   # BIOS: flush caches + set cache mode
+    "func_9FC09C50",   # BIOS: link-board debug queue
+]
