@@ -1,0 +1,37 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Fatal Fury: Wild Ambition",
+  "wikidata": "Q1137028",
+  "system": "Arcade",
+  "type": "recomp",
+  "project": "FatalFuryRecomp",
+  "status": "playable",
+  "approach": "Static recompilation with N64Recomp and a hand-written Hyper Neo Geo 64 hardware model, based on ReBuriki",
+  "original": {
+    "revision": "MAME set fatfurwa (006... ROMs, rev. A)",
+    "files": [
+      {
+        "name": "fatfurwa.zip"
+      },
+      {
+        "name": "hng64.zip"
+      }
+    ]
+  },
+  "maintainers": [
+    {
+      "name": "nnnns75",
+      "link": "https://github.com/nnnns75"
+    }
+  ],
+  "links": [
+    {
+      "label": "Build guide",
+      "url": "https://github.com/nnnns75/Fatal-fury-64-wild-ambition-recomp/blob/main/docs/BUILD.md"
+    }
+  ],
+  "tags": [
+    "Hyper Neo Geo 64"
+  ],
+  "notes": "Bring your own ROMs. You build it yourself on Linux; the result is a Windows program that runs with Wine, Proton or on Windows."
+}
